@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="travelontrip-external-sys-apiFlow" doc:id="fcfebf41-de9b-420a-9ac3-ae5766b9646b" >
+		<http:listener doc:name="Listener" doc:id="4af064f5-89cb-4be5-96ec-b76a749664ef" config-ref="HTTP_Listener_config" path="/${http.listener.path}"/>
+		<logger level="INFO" doc:name="Logger" doc:id="140c1ade-2272-402c-88f5-03d7eb5bb20c" message="-----Request Recieved for travelOnTrip External System for TransactionId-----#[attributes.headers.transactionId]"/>
+		<ee:transform doc:name="Transform Message" doc:id="e93cebd8-fd0c-43be-9445-3ef87bdab108" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="serviceType" ><![CDATA[%dw 2.0
+output application/json
+---
+attributes.uriParams.serviceType]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<choice doc:name="Choice" doc:id="032f5ce1-e3e4-4f24-a88c-710de013b56d" >
+			<when expression='#[vars.serviceType == "routes"]'>
+				<logger level="INFO" doc:name="Logger" doc:id="6c4fbfd2-9e1f-4cb1-b458-6ec85cee0a3f" message="----travelOnTrip Routes Flow Called----"/>
+				<flow-ref doc:name="Flow Reference" doc:id="fac385c8-3d0b-478e-8fc5-3c7a4c6c8b67" name="travelOnTrip-getRoutes-implementationSub_Flow"/>
+			</when>
+			<when expression='#[vars.serviceType == "schedules"]'>
+				<logger level="INFO" doc:name="Logger" doc:id="0ba887c4-c08b-4c42-9f99-96f4427d6f69" message="----travelOnTrip Schedules Flow Called----"/>
+				<flow-ref doc:name="Flow Reference" doc:id="8633953f-6770-4dbc-9970-25a5b41db0f9" name="travelOnTrip-getSchedules-implementationSub_Flow"/>
+			</when>
+			<otherwise >
+				<logger level="INFO" doc:name="Logger" doc:id="fef21f28-a994-4e04-874e-10c6db30e3d3" message="------Send The Correct Service Type---------"/>
+			</otherwise>
+		</choice>
+		<logger level="INFO" doc:name="Logger" doc:id="b37671cd-91f1-44f8-8c34-334aa1a2c69d" message="-----Response Send for fastGo External System-----"/>
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="1357caa0-40ee-4d89-975c-b43c84325d99" >
+				<logger level="INFO" doc:name="Logger" doc:id="804187d6-2951-457f-9ecc-69fe16be42e0" message="-----Error Occured for travelOnTrip External System for TransactionId-----#[attributes.headers.transactionId]"/>
+			</on-error-propagate>
+		</error-handler>
+	</flow>
+</mule>

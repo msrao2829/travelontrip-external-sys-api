@@ -1,4 +1,0 @@
-%dw 2.0
-
-type auto_e6cc505b_ab17_4711_bee6_72edfb9a6e61_Input_Payload = Any
-

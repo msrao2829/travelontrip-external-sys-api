@@ -5,18 +5,18 @@
 	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/snowflake http://www.mulesoft.org/schema/mule/snowflake/current/mule-snowflake.xsd
 http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
-	<sub-flow name="travelOnTrip-getSchedules-implementationSub_Flow" doc:id="10dab2e1-dfdb-4ee8-8330-3939852078e7" >
-		<snowflake:select doc:name="Select Schedules for travelOnTrip system" doc:id="49726276-24f2-472c-8957-da85fd9994b1" config-ref="Snowflake_Config" >
-			<snowflake:sql ><![CDATA[select * from schedules where companyname = 'travelOnTrip']]></snowflake:sql>
+	<sub-flow name="travelOnTrip-getSchedules-implementationSub_Flow" doc:id="008c2df0-e269-449e-9741-d2833024e275" >
+		<snowflake:select doc:name="Select" doc:id="b40aa210-6b99-4ed7-b3a5-ecee6372e9cb" config-ref="Snowflake_Config">
+			<snowflake:sql ><![CDATA[select *from schedules where companyname= 'travelOnTrip']]></snowflake:sql>
 		</snowflake:select>
-		<ee:transform doc:name="Transform Message" doc:id="32682c08-540c-4d49-bfe5-a5da1c076fb9">
-			<ee:message>
-				<ee:set-payload><![CDATA[%dw 2.0
+		<ee:transform doc:name="Transform Message" doc:id="90de1b0f-d0c3-49b6-a396-69d35185d4b0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
 output application/json
 ---
 payload]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
-		<logger level="INFO" doc:name="Logger" doc:id="2407ee93-eeb9-4ecf-af92-f44981ffca35" message="#[payload]"/>
+		<logger level="INFO" doc:name="Logger" doc:id="5bee41be-f597-4c8c-9e14-6a8891653c60" message="#[payload]"/>
 	</sub-flow>
 </mule>

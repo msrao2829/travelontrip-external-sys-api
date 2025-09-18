@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<mule xmlns:snowflake="http://www.mulesoft.org/schema/mule/snowflake" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
-	xmlns:db="http://www.mulesoft.org/schema/mule/db"
-	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
-http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
-http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
-http://www.mulesoft.org/schema/mule/snowflake http://www.mulesoft.org/schema/mule/snowflake/current/mule-snowflake.xsd">
-	<sub-flow name="travelOnTrip-getRoutes-implementationSub_Flow" doc:id="e6cc505b-ab17-4711-bee6-72edfb9a6e61" >
-		<snowflake:select doc:name="Select Routes for travelOnTrip system" doc:id="b8df223e-5c52-4ffc-aff7-ba5322c03d9e" config-ref="Snowflake_Config">
-			<snowflake:sql><![CDATA[select * from routes where companyname = 'travelOnTrip']]></snowflake:sql>
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:snowflake="http://www.mulesoft.org/schema/mule/snowflake"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/snowflake http://www.mulesoft.org/schema/mule/snowflake/current/mule-snowflake.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="travelOnTrip-getRoutes-implementationSub_Flow" doc:id="7f42d21c-ebac-44a7-b149-a41399de7bc3" >
+		<snowflake:select doc:name="Select" doc:id="30f0582d-6dce-45f1-82ce-4a017caf4af2" config-ref="Snowflake_Config">
+			<snowflake:sql ><![CDATA[select *from routes where companyname= 'travelOnTrip']]></snowflake:sql>
 		</snowflake:select>
-		<ee:transform doc:name="Transform Message" doc:id="db5d74c7-63f7-4069-b163-0530a67c6823">
-			<ee:message>
-				<ee:set-payload><![CDATA[%dw 2.0
+		<ee:transform doc:name="Transform Message" doc:id="aba93937-25de-4728-a8cd-c0a72361e11a" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
 output application/json
 ---
 payload]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
-		<logger level="INFO" doc:name="Logger" doc:id="b59265fc-454f-435a-9e6b-5239587c9b6f" message="#[payload]" />
+		<logger level="INFO" doc:name="Logger" doc:id="021bf26c-2f67-4d9f-b14b-1332e9784208" message="#[payload]"/>
 	</sub-flow>
 </mule>
